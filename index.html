@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="robots" content="noindex, nofollow" />
+<title>Plant dashboard</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23000042'/%3E%3Cpath d='M6 20l10-5 10 5-10 5zM6 13l10-5 10 5-10 5z' fill='%230fb99a'/%3E%3C/svg%3E" />
+<style>
+  * { box-sizing: border-box; margin: 0; } html, body { height: 100%; }
+  body { background: #c3d0da; color: #1c2440; font: 400 16px/1.45 system-ui, sans-serif; }
+  #gate { min-height: 100%; display: grid; place-content: center; padding: 20px; }
+  #gate form { width: min(340px, calc(100vw - 40px)); padding: 26px; border-radius: 14px; background: #fbfcfd; box-shadow: 0 1px 2px rgba(8,14,30,.16), 0 12px 32px rgba(8,14,30,.18); }
+  #gate h1 { font-size: 23px; font-weight: 650; letter-spacing: -.02em; line-height: 1.15; color: #000042; }
+  #gate label { display: block; margin: 18px 0 6px; font-size: 14px; color: #55617a; }
+  #gate input { width: 100%; padding: 11px 13px; border: 1px solid #9aa8b5; border-radius: 9px; font: inherit; color: #000042; background: #fff; }
+  #gate button { width: 100%; margin-top: 12px; padding: 11px; border: 0; border-radius: 9px; background: #000042; color: #fff; font: inherit; font-weight: 550; cursor: pointer; } #gate button:disabled { opacity: .6; cursor: default; }
+  #gate :focus-visible { outline: 2px solid #0fb99a; outline-offset: 2px; }
+  #gate p { min-height: 21px; margin-top: 10px; font-size: 14px; color: #b3262b; } #gate p.busy { color: #55617a; }
+</style>
+</head>
+<body>
+<main id="gate"><form><h1>Plant dashboard</h1><label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password" autofocus required /><button>Open</button><p role="status"></p></form></main>
+<script type="module">
+const file = fetch('plant.bin').then((r) => { if (!r.ok) throw new Error('net'); return r.arrayBuffer(); }); file.catch(() => {}); // starts downloading while the visitor types
+const form = document.querySelector('form'), pw = form.querySelector('input'), btn = form.querySelector('button'), msg = form.querySelector('p'), KEEP = 'plant-pass';
+const say = (t, busy) => { msg.textContent = t; msg.className = busy ? 'busy' : ''; btn.disabled = !!busy; };
+async function open(pass) {
+  const b = await file, salt = b.slice(0, 16), iv = b.slice(16, 28), k = await crypto.subtle.importKey('raw', new TextEncoder().encode(pass), 'PBKDF2', false, ['deriveKey']);
+  const key = await crypto.subtle.deriveKey({ name: 'PBKDF2', hash: 'SHA-256', salt, iterations: 1000000 }, k, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+  let zip; try { zip = await crypto.subtle.decrypt({ name: 'AES-GCM', iv }, key, b.slice(28)); } catch { throw new Error('pass'); }
+  const raw = await new Response(new Blob([zip]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(), n = new DataView(raw).getUint32(0), list = JSON.parse(new TextDecoder().decode(new Uint8Array(raw, 4, n)));
+  const TYPE = { js: 'text/javascript', css: 'text/css', json: 'application/json', webp: 'image/webp', jpg: 'image/jpeg', woff2: 'font/woff2' }, text = {}, urls = {}; let at = 4 + n;
+  for (const [name, size] of list) { const d = new Uint8Array(raw, at, size); at += size; const ext = name.split('.').pop(); if (ext === 'html' || ext === 'css') text[name] = new TextDecoder().decode(d); else urls[name] = URL.createObjectURL(new Blob([d], { type: TYPE[ext] || 'application/octet-stream' })); }
+  globalThis.__files = urls; const page = new DOMParser().parseFromString(text['index.html'], 'text/html'); page.querySelectorAll('script').forEach((s) => s.remove());
+  const style = document.createElement('style'); style.textContent = Object.entries(text).filter(([f]) => f.endsWith('.css')).map(([, c]) => c.replace(/url\(\.?\/?([^)"']+)\)/g, (m, f) => (urls['assets/' + f] ? `url(${urls['assets/' + f]})` : m))).join('\n');
+  document.head.querySelector('style').replaceWith(style); document.title = page.title; document.body.innerHTML = page.body.innerHTML; await import(urls[list.find(([f]) => /^assets\/index.*\.js$/.test(f))[0]]);
+}
+async function go(pass, quiet) {
+  say('Opening', true);
+  try { if (!globalThis.crypto?.subtle) throw new Error('https'); await open(pass); try { sessionStorage.setItem(KEEP, pass); } catch {} }
+  catch (e) { if (!form.isConnected) throw e; try { sessionStorage.removeItem(KEEP); } catch {} say(e.message === 'pass' ? (quiet ? '' : 'That password is not right.') : e.message === 'https' ? 'Open this page with https.' : 'The dashboard did not load. Check your internet and refresh.'); pw.select(); }
+}
+form.onsubmit = (e) => { e.preventDefault(); go(pw.value); };
+let kept; try { kept = sessionStorage.getItem(KEEP); } catch {} if (kept) go(kept, true); // a refresh in the same tab does not ask again
+</script>
+</body>
+</html>
