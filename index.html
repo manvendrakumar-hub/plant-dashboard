@@ -5,8 +5,8 @@
 <meta name="robots" content="noindex, nofollow" />
 <title>Business view, Lenskart Hyderabad</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23000042'/%3E%3Cpath d='M6 20l10-5 10 5-10 5zM6 13l10-5 10 5-10 5z' fill='%230fb99a'/%3E%3C/svg%3E" />
-  <script type="module" crossorigin src="./assets/index-BYzAOS3L.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-Csz_XKA6.css">
+  <script type="module" crossorigin src="./assets/index-D6GrARah.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DeZXVlrf.css">
   <link rel="preload" href="./models/parts.json" as="fetch" crossorigin>
   <link rel="preload" href="./models/parts.bin" as="fetch" crossorigin>
   <link rel="preload" href="./env/sky.hdr" as="fetch" crossorigin>
@@ -21,6 +21,19 @@
 <body>
 <div id="load" role="status"><b>Lenskart Hyderabad</b><span>Getting the plant ready</span><div><i></i></div></div>
 <noscript>This page needs JavaScript.</noscript>
+<script>
+// if the 3D view cannot start, say so instead of waiting on the loading screen forever
+(function () {
+  function fail(e) {
+    if (e.target && e.target !== window && e.target.tagName !== 'SCRIPT') return;
+    var l = document.getElementById('load'); if (!l || l.classList.contains('gone') || l.classList.contains('fail')) return;
+    var c = document.createElement('canvas'), no3d = !c.getContext('webgl2'); l.classList.add('fail');
+    l.querySelector('span').textContent = no3d ? 'This browser has 3D graphics turned off. Turn on graphics acceleration in its settings, or open this link in Chrome.' : 'The plant did not finish loading. Check the connection and try again.';
+    l.querySelector('div').outerHTML = '<p><button type="button" onclick="location.reload()">Try again</button><a href="team/">Open Department view</a></p>';
+  }
+  addEventListener('error', fail, true); addEventListener('unhandledrejection', fail);
+})();
+</script>
 <canvas id="gl" aria-label="3D model of the Hyderabad plant"></canvas>
 <svg id="wires" aria-hidden="true"></svg>
 <div id="labels"></div>
