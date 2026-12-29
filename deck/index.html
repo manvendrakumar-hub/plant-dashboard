@@ -1,0 +1,696 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hyderabad plant demos</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Business view and Department view for the Lenskart Hyderabad plant.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8'/%3E%3Cpath d='M6 20l10-5 10 5-10 5zM6 13l10-5 10 5-10 5z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--ink:#0a0a0a;--mute:#6b6b6b;--faint:#a9a9a9;--line:#e8e8e8;--soft:#f5f5f4;--ease:cubic-bezier(.22,1,.36,1);--pad:clamp(20px,5vw,72px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--bg);color:var(--ink);font-family:"Plus Jakarta Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+b,strong{font-weight:800}
+.lbl{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.mute{color:var(--mute)}
+
+/* chrome */
+.top,.bottom{position:fixed;left:0;right:0;z-index:20;display:flex;align-items:center;padding:18px var(--pad);pointer-events:none}
+.top{top:0;justify-content:space-between}
+.bottom{bottom:0;gap:16px}
+.top>*,.bottom>*{pointer-events:auto}
+.ctrl{display:flex;gap:8px}
+.btn{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:#fff;display:grid;place-items:center;transition:border-color .2s,transform .2s}
+.btn:hover{border-color:var(--ink)}.btn:active{transform:scale(.94)}
+.btn svg{width:16px;height:16px}
+.count{font-size:13px;font-weight:600;color:var(--mute);min-width:52px}
+.bar{position:fixed;left:0;top:0;height:3px;background:var(--ink);z-index:21;transition:width .7s var(--ease)}
+.pill-link{padding:9px 16px;border-radius:99px;border:1px solid var(--line);font-size:13px;font-weight:600;transition:border-color .2s,opacity .3s;background:#fff}
+.pill-link:hover{border-color:var(--ink)}
+.back{background:var(--ink);color:#fff;border-color:var(--ink);opacity:0;pointer-events:none!important}
+.back.show{opacity:1;pointer-events:auto!important}
+
+/* slides */
+.deck{position:fixed;inset:0}
+.slide{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-start;padding:84px var(--pad);opacity:0;visibility:hidden;transition:opacity .6s var(--ease),visibility .6s;overflow-y:auto}
+.slide.active{opacity:1;visibility:visible}
+.inner{width:100%;max-width:1320px;margin:auto}
+.r{opacity:0;transform:translateY(22px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.slide.active .r,.page.open .r{opacity:1;transform:none}
+.slide.active .r:nth-child(2),.page.open .r:nth-child(2){transition-delay:.08s}.slide.active .r:nth-child(3),.page.open .r:nth-child(3){transition-delay:.16s}.slide.active .r:nth-child(4),.page.open .r:nth-child(4){transition-delay:.24s}.slide.active .r:nth-child(5){transition-delay:.32s}
+.kicker{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.kicker::before{content:"";width:26px;height:2px;background:var(--ink)}
+h1{font-size:clamp(38px,5.4vw,88px);line-height:1.02;letter-spacing:-.045em;font-weight:500}
+h2{font-size:clamp(30px,3.6vw,56px);line-height:1.05;letter-spacing:-.04em;font-weight:500}
+h3{font-size:clamp(22px,2vw,30px);line-height:1.1;letter-spacing:-.03em;font-weight:500}
+h1 b,h2 b,h3 b{font-weight:800}
+.sub{margin-top:14px;color:var(--mute);font-size:clamp(15px,1.25vw,18px);line-height:1.55;max-width:60ch}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(28px,4.5vw,64px);align-items:center}
+@media(max-width:960px){.split{grid-template-columns:minmax(0,1fr)}}
+.media{border-radius:16px;overflow:hidden;background:var(--soft);position:relative}
+.media>video,.media>img{display:block;width:100%;height:100%;object-fit:cover}
+.media::after{content:"";position:absolute;inset:auto 0 0 0;height:36%;background:linear-gradient(to top,rgba(0,0,0,.42),rgba(0,0,0,0));pointer-events:none}
+.media.plain::after{display:none}
+.tag{position:absolute;left:14px;bottom:12px;right:14px;z-index:1;color:#fff;font-size:12.5px;font-weight:700;text-shadow:0 1px 10px rgba(0,0,0,.35);pointer-events:none}
+.cap{margin-top:10px;font-size:13.5px;font-weight:600}
+.cap span{display:block;font-weight:500;color:var(--mute);font-size:12.5px;margin-top:2px}
+.chipline{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chipline a,.chipline span{font-size:13px;font-weight:600;padding:8px 13px;border-radius:99px;border:1px solid var(--line);transition:border-color .2s}
+.chipline a:hover{border-color:var(--ink)}
+.chipline a.p{background:var(--ink);color:#fff;border-color:var(--ink)}
+.status{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;padding:8px 13px;border-radius:99px;background:var(--ink);color:#fff}
+.status::before{content:"";width:7px;height:7px;border-radius:50%;background:#fff;animation:pulse 1.6s ease infinite}
+.status.wip{background:#fff;color:var(--ink);border:1px solid var(--ink)}
+.status.wip::before{background:var(--ink)}
+.steps{margin-top:20px;border-top:1px solid var(--line)}
+.steps li{list-style:none;display:grid;grid-template-columns:34px 1fr;padding:11px 0;border-bottom:1px solid var(--line);font-size:15.5px;font-weight:500;transition:color .4s}
+.steps li span{font-weight:800;color:var(--faint);transition:color .4s}
+.steps li.on span{color:var(--ink)}
+.steps li.on{font-weight:700}
+.kpis{display:flex;gap:32px;margin-top:20px;flex-wrap:wrap}
+.kpis .n{font-size:clamp(26px,2.6vw,40px);font-weight:800;letter-spacing:-.04em;line-height:1}
+.kpis .l{font-size:13px;color:var(--mute);margin-top:6px;font-weight:500}
+.browser{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#0d0d0d;box-shadow:0 30px 60px -30px rgba(0,0,0,.35)}
+.browser .bar2{height:30px;background:#f3f3f2;display:flex;align-items:center;gap:6px;padding:0 12px;border-bottom:1px solid var(--line)}
+.browser .bar2 i{width:9px;height:9px;border-radius:50%;background:#d5d5d5}
+.browser .bar2 span{margin-left:10px;font-size:11.5px;font-weight:600;color:var(--mute)}
+.browser video,.browser img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#0d0d0d}
+/* 1 title */
+.title{display:grid;grid-template-columns:minmax(0,.74fr) minmax(0,1.26fr);gap:clamp(28px,4vw,64px);align-items:center}
+h1.hero{font-size:clamp(44px,5.8vw,96px);line-height:.98;letter-spacing:-.05em}
+.caps{margin-top:26px;font-size:clamp(13px,1.15vw,17px);font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+.wall{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.wall .w-ugc,.wall .w-cat{grid-row:span 2}
+.wall .w-sq{aspect-ratio:1}
+.wall .w-wide{grid-column:span 2;aspect-ratio:2/1}
+@media(max-width:960px){.title{grid-template-columns:minmax(0,1fr)}.wall{grid-template-columns:repeat(2,minmax(0,1fr))}.wall .w-ugc,.wall .w-cat{aspect-ratio:9/14}}
+/* 2 agenda */
+.topics{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:40px}
+.topic{border:1px solid var(--line);border-radius:24px;padding:clamp(22px,3vw,36px);display:flex;flex-direction:column;gap:14px;min-height:340px}
+.topic.dark{background:var(--ink);color:#fff;border-color:var(--ink)}
+.topic .n{font-size:clamp(60px,7vw,110px);font-weight:800;letter-spacing:-.06em;line-height:.9}
+.topic h3{font-size:clamp(26px,2.6vw,40px);font-weight:800}
+.topic p{color:var(--mute);font-size:16px}
+.topic.dark p{color:#bdbdbd}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
+.chips span{font-size:13px;font-weight:600;padding:7px 12px;border-radius:99px;border:1px solid var(--line)}
+.topic.dark .chips span{border-color:#333;color:#eee}
+@media(max-width:860px){.topics{grid-template-columns:1fr}.topic{min-height:0}}
+.vids{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:14px;margin-top:26px;align-items:center}
+.vids .col{display:flex;flex-direction:column;gap:14px}
+.vcard video{display:block;width:100%;aspect-ratio:16/9;border-radius:14px;background:#000;object-fit:cover}
+.vids>.vcard video{max-height:min(46vh,480px)}
+.vids .col .vcard video{max-height:min(19vh,220px)}
+@media(max-width:900px){.vids{grid-template-columns:1fr}}
+.pile{position:relative;width:min(100%,300px,40vh);aspect-ratio:3/4;margin:24px auto 0}
+.pile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:18px;border:6px solid #fff;box-shadow:0 18px 40px -18px rgba(0,0,0,.45);transition:transform .9s var(--ease),opacity .9s var(--ease)}
+.pile img.out{transform:translate(70%,-14%) rotate(18deg)!important;opacity:0}
+.pile-cap{text-align:center;margin-top:30px;font-size:13px;font-weight:700;color:var(--mute)}
+.pile-cap b{color:var(--ink)}
+.hintline{font-size:12.5px;color:var(--faint);font-weight:600;margin-top:6px}
+.points{display:grid;grid-template-columns:1fr 1fr;gap:14px 22px;margin-top:20px}
+.points>div{font-size:14px;color:var(--mute);line-height:1.45;border-top:2px solid var(--ink);padding-top:10px}
+.points b{display:block;color:var(--ink);font-size:15px;margin-bottom:2px}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:32px}
+.links a{padding:11px 16px;border-radius:99px;border:1px solid var(--line);font-size:14px;font-weight:600;transition:border-color .2s}
+.links a:hover{border-color:var(--ink)}
+.links a.p{background:var(--ink);color:#fff;border-color:var(--ink)}
+.hint{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);color:var(--faint);font-size:12px;font-weight:600;z-index:9;transition:opacity .4s}
+@media(max-width:700px){.hint{display:none}}
+@media(max-width:960px),(max-height:700px){.slide{padding-top:76px;padding-bottom:96px}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
+@keyframes up{0%{bottom:-9px}100%{bottom:100%}}
+@keyframes fadeup{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes spin{from{transform:rotateX(-22deg) rotateY(0)}to{transform:rotateX(-22deg) rotateY(360deg)}}
+@keyframes spin2{to{transform:rotate(360deg)}}
+@keyframes ping{0%{transform:scale(0);opacity:0}10%{transform:scale(1.5);opacity:1}100%{transform:scale(1);opacity:0}}
+@keyframes along{0%{offset-distance:0%}85%,100%{offset-distance:100%}}
+@keyframes blink{0%{opacity:.2}30%{opacity:1}100%{opacity:.2}}
+@keyframes tick{0%,8%{transform:translate(-50%,-50%) rotate(-45deg) scale(0)}20%,85%{transform:translate(-50%,-50%) rotate(-45deg) scale(1)}100%{transform:translate(-50%,-50%) rotate(-45deg) scale(0)}}
+@keyframes beam{0%{left:12px;opacity:0}6%{opacity:1}70%{left:calc(100% - 14px);opacity:1}80%,100%{left:calc(100% - 14px);opacity:0}}
+@keyframes gy{0%,100%{top:24%}50%{top:72%}}
+@keyframes gx{0%,100%{left:72%}50%{left:28%}}
+@keyframes snap{0%,100%{transform:translate(28px,-16px) rotate(5deg)}40%,70%{transform:none}}
+@keyframes play{from{left:0}to{left:100%}}
+@keyframes shrink{0%,15%{height:100%}55%,85%{height:26%}100%{height:100%}}
+@keyframes pFront{0%,18%,88%,100%{transform:none}40%,70%{transform:translateY(-34px)}}
+@keyframes pLensL{0%,18%,88%,100%{transform:none}40%,70%{transform:translate(-14px,40px)}}
+@keyframes pLensR{0%,18%,88%,100%{transform:none}40%,70%{transform:translate(14px,40px)}}
+@keyframes pTL{0%,18%,88%,100%{transform:none}40%,70%{transform:translate(-34px,8px)}}
+@keyframes pTR{0%,18%,88%,100%{transform:none}40%,70%{transform:translate(34px,8px)}}
+@keyframes lbl{0%,30%,85%,100%{opacity:0}42%,70%{opacity:1}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* tabs */
+.tabs{display:inline-flex;gap:4px;padding:4px;border-radius:99px;background:var(--soft);margin-top:18px;flex-wrap:wrap}
+.tabs button{padding:9px 16px;border-radius:99px;font-size:13.5px;font-weight:700;color:var(--mute);transition:background .3s,color .3s}
+.tabs button.on{background:var(--ink);color:#fff}
+.pane{display:none;margin-top:22px}
+.pane.on{display:block;animation:fadeup .6s var(--ease)}
+
+/* dark slides (dividers) */
+.slide.dark{background:#0a0a0a;color:#fff}
+.slide.dark .lbl{color:#9a9a9a}
+.slide.dark .sub{color:#b5b5b5}
+.slide.dark .kicker::before{background:#fff}
+body.dk .bar{background:#fff}
+body.dk .count{color:#9a9a9a}
+.num-xl{font-size:clamp(120px,24vw,360px);font-weight:800;letter-spacing:-.07em;line-height:.8}
+.dv{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,80px);align-items:center}
+@media(max-width:860px){.dv{grid-template-columns:minmax(0,1fr)}}
+.dv h1{font-size:clamp(52px,8vw,128px);font-weight:800;letter-spacing:-.06em;line-height:.94}
+.dv .sub{font-size:clamp(17px,1.6vw,22px)}
+
+/* spine: where we are inside a system */
+.spine{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:22px;align-items:center}
+.spine .sys{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;margin-right:10px}
+.spine span:not(.sys){font-size:12px;font-weight:700;padding:6px 12px;border-radius:99px;border:1px solid var(--line);color:var(--mute)}
+.spine span.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+/* overview: three systems */
+.topics3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:34px}
+.topics3 .topic{min-height:380px;text-align:left;cursor:pointer;transition:background .3s,color .3s,border-color .3s,transform .4s var(--ease)}
+.topics3 .topic:hover{background:var(--ink);color:#fff;border-color:var(--ink);transform:translateY(-4px)}
+.topics3 .topic:hover p{color:#bdbdbd}
+.topics3 .topic:hover .chips span{border-color:#333;color:#eee}
+.topics3 .topic h3{font-size:clamp(24px,2.2vw,34px)}
+.topics3 .topic .tl{font-size:13px;font-weight:700;color:var(--mute);letter-spacing:.06em;text-transform:uppercase;margin-top:-6px}
+.topics3 .topic:hover .tl{color:#9a9a9a}
+@media(max-width:960px){.topics3{grid-template-columns:1fr}.topics3 .topic{min-height:0}}
+
+/* problem list */
+.probs{margin-top:0;border-top:1px solid var(--line)}
+.probs li{grid-template-columns:62px 1fr;padding:20px 0;font-size:clamp(16px,1.45vw,21px);line-height:1.4;align-items:baseline}
+.probs li span{font-size:clamp(20px,1.8vw,28px)}
+
+/* wiring diagram */
+.wire{display:grid;grid-template-columns:repeat(var(--n,7),minmax(0,1fr));margin-top:24px;align-items:stretch}
+.wire .w{border:1px solid var(--line);border-radius:16px;padding:20px 16px 22px;background:#fff;display:flex;flex-direction:column;gap:7px;position:relative;margin-right:20px;transition:background .4s,color .4s,border-color .4s}
+.wire .w:last-child{margin-right:0}
+.wire .w:not(:last-child)::after{content:"";position:absolute;right:-20px;top:50%;width:20px;height:2px;background:var(--ink)}
+.wire .w span{font-size:12px;font-weight:800;color:var(--faint);letter-spacing:.08em;text-transform:uppercase}
+.wire .w b{font-size:clamp(15px,1.3vw,19px);line-height:1.2;font-weight:800}
+.wire .w small{font-size:clamp(13px,1.05vw,15.5px);color:var(--mute);font-weight:500;line-height:1.4}
+.wire .w.gate{border-style:dashed;border-color:var(--ink)}
+.wire .w.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.wire .w.on span{color:#9a9a9a}
+.wire .w.on small{color:#c4c4c4}
+@media(max-width:1100px){.wire{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.wire .w{margin-right:0}.wire .w::after{display:none}}
+.wnote{margin-top:20px;font-size:15.5px;color:var(--mute);display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+
+/* templates */
+.tpl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}
+.tpl div{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--soft);border-color:var(--soft)}
+.tpl b{display:block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);font-weight:800}
+.tpl span{display:block;font-size:clamp(14px,1.1vw,16px);font-weight:700;margin-top:3px;line-height:1.25}
+@media(max-width:900px){.tpl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* why: four points */
+.points.four{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 22px;margin-top:30px}
+.points.four>div{font-size:clamp(14.5px,1.1vw,16.5px);line-height:1.5}
+.points.four b{font-size:clamp(16px,1.3vw,19px);margin-bottom:6px;line-height:1.25}
+@media(max-width:1000px){.points.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kpis.big{gap:clamp(28px,5vw,72px);margin-top:34px}
+.kpis.big .n{font-size:clamp(34px,4vw,60px)}
+
+/* output grids */
+.row6{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.row6 .media{aspect-ratio:9/16}
+.row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.row3 .media{aspect-ratio:4/3}
+.rowc{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap}
+.rowc .media{height:min(50vh,460px);aspect-ratio:9/16}
+@media(max-width:900px){.row6{grid-template-columns:repeat(3,minmax(0,1fr))}.row3{grid-template-columns:1fr}}
+.vids .vcard video.ctl{max-height:min(44vh,440px)}
+.vids .col .vcard video{max-height:min(32vh,320px)}
+.res{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 26px;margin-top:22px}
+.res .n{font-size:clamp(30px,3vw,46px);font-weight:800;letter-spacing:-.04em;line-height:1}
+.res .l{font-size:13px;color:var(--mute);margin-top:6px;font-weight:500}
+.pile-cap{margin-top:48px}
+.cap-row{margin-top:10px;font-size:13.5px;color:var(--mute)}
+.cap-row b{color:var(--ink)}
+
+
+
+
+
+
+
+
+
+
+
+
+/* WIRING:CSS */
+.fcw{margin-top:4px;border:1px solid var(--line);border-radius:20px;padding:12px 14px;background:#fff}
+.fc{display:block;width:100%;height:auto;max-height:min(56vh,520px)}
+@media(max-width:900px){.fcw{overflow-x:auto;-webkit-overflow-scrolling:touch}.fc{width:960px;max-width:none;max-height:none}}
+.fc text{font-family:"Plus Jakarta Sans",system-ui,sans-serif}
+.fc .n rect,.fc .n polygon{fill:#fff;stroke:#0a0a0a;stroke-width:1.4}
+.fc .n .t{font-size:14.5px;font-weight:800;fill:#0a0a0a}
+.fc .n .s{font-size:11.8px;font-weight:500;fill:#6b6b6b}
+.fc .n.dark rect{fill:#0a0a0a}
+.fc .n.dark .t{fill:#fff}.fc .n.dark .s{fill:#bdbdbd}
+.fc .n.soft rect{fill:#f5f5f4;stroke:#e2e2e0}
+.fc .n.next rect{fill:#fff;stroke:#9a9a9a;stroke-dasharray:6 5}
+.fc .n.next .t{fill:#6b6b6b}
+.fc .n.dia polygon{fill:#fff;stroke-width:1.8}
+.fc .n.dia .t{font-size:13.5px}
+.fc .tagn{font-size:9.5px;font-weight:800;letter-spacing:.12em;fill:#9a9a9a}
+.fc .e{fill:none;stroke:#0a0a0a;stroke-width:1.3;opacity:.75}
+.fc .e.next{stroke:#9a9a9a;stroke-dasharray:5 5;opacity:1}
+.fc .e.loop{stroke-dasharray:2 4;opacity:1}
+.fc .arh{fill:#0a0a0a}.fc .arhn{fill:#9a9a9a}
+.fc .pk{fill:#0a0a0a}
+.fc .lb rect{fill:#fff;stroke:#e2e2e0}
+.fc .lb text{font-size:11px;font-weight:700;fill:#0a0a0a}
+.fcl{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:12px;font-size:12.5px;font-weight:600;color:var(--mute)}
+.fcl span{display:inline-flex;align-items:center;gap:8px}
+.fcl i{display:inline-block;width:22px;height:12px;border-radius:4px}
+.fcl .k1{border:1.4px solid var(--ink)}.fcl .k2{border:1.4px dashed #9a9a9a}
+.fcl .k3{width:8px;height:8px;border-radius:50%;background:var(--ink)}
+.fcl .k4{width:11px;height:11px;border:1.6px solid var(--ink);transform:rotate(45deg);border-radius:1px}
+.stk{border-top:1px solid var(--line)}
+.stk .row{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.stk .row .lbl{font-size:11px}
+.stk .cs{display:flex;flex-wrap:wrap;gap:7px}
+.stk .cs span{font-size:13.5px;font-weight:600;padding:7px 12px;border-radius:99px;border:1px solid var(--ink);background:#fff}
+.stk .cs span.nx{border:1px dashed #9a9a9a;color:var(--mute)}
+.stk .cs em{font-style:normal;font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;margin-left:7px;color:#9a9a9a}
+@media(max-width:800px){.stk .row{grid-template-columns:1fr;gap:8px}}
+.cgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(max-width:1000px){.cgrid{grid-template-columns:1fr}}
+.cp{min-width:0}
+.cp .ch{font-size:12px;font-weight:700;color:var(--mute);margin-bottom:8px}
+.code{background:#0d0d0d;color:#ececec;border-radius:16px;padding:18px 20px;font:12.5px/1.62 ui-monospace,SFMono-Regular,Menlo,monospace;overflow:auto;max-height:min(50vh,470px);white-space:pre-wrap;overflow-wrap:anywhere;tab-size:2}
+.code i{font-style:normal}.code .st{color:#b9b9b9}.code .cm{color:#7d7d7d}.code .kw{color:#fff;font-weight:700}
+.cnote{margin-top:8px;font-size:12.5px;color:var(--mute)}
+/* sound */
+.has-snd{position:relative}
+.vctl{position:absolute;right:10px;top:10px;z-index:3;display:flex;gap:6px}
+.rst{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:rgba(10,10,10,.72);color:#fff;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:background .2s,transform .2s}
+.rst:hover{background:#0a0a0a}.rst:active{transform:scale(.92) rotate(-40deg)}
+.rst svg{width:15px;height:15px}
+.wall .rst{width:26px;height:26px}
+.snd{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 11px 0 9px;border-radius:99px;background:rgba(10,10,10,.72);color:#fff;font-size:11.5px;font-weight:700;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:background .2s,transform .2s}
+.snd:hover{background:#0a0a0a}.snd:active{transform:scale(.95)}
+.snd svg{width:15px;height:15px}
+.snd.on{background:#fff;color:#0a0a0a;box-shadow:0 4px 16px rgba(0,0,0,.25)}
+.wall .snd{height:26px;font-size:0;padding:0 7px;gap:0}
+/* hover + click-through on flowchart nodes */
+.fc .n.hot{cursor:help;outline:none}
+.fc .n.link{cursor:pointer}
+.fc .n.hot rect,.fc .n.hot polygon{transition:stroke-width .2s,filter .2s}
+.fc .n.hot:hover rect,.fc .n.hot:hover polygon,.fc .n.hot:focus rect{stroke-width:2.6;filter:drop-shadow(0 6px 14px rgba(0,0,0,.14))}
+.fc .n.dark.hot:hover rect{stroke:#0a0a0a}
+.stk .cs span[data-tip]{cursor:help}
+.stk .cs span[data-tip]:hover{background:var(--ink);color:#fff}
+.tipbox{position:fixed;z-index:60;max-width:330px;padding:10px 13px;border-radius:12px;background:#0a0a0a;color:#fff;font-size:13px;font-weight:500;line-height:1.45;pointer-events:none;opacity:0;transform:translateY(4px);transition:opacity .15s,transform .15s;box-shadow:0 14px 34px -12px rgba(0,0,0,.45)}
+.tipbox.on{opacity:1;transform:none}
+.tipbox b{display:block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#9a9a9a;margin-bottom:3px}
+/* templates tab */
+.tgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.tcard{text-align:left;border:1px solid var(--line);border-radius:16px;padding:16px;background:#fff;display:flex;flex-direction:column;gap:6px;min-height:150px;transition:background .25s,color .25s,border-color .25s,transform .3s var(--ease)}
+.tcard b{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);font-weight:800}
+.tcard span{font-size:clamp(15px,1.25vw,18px);font-weight:800;line-height:1.2}
+.tcard small{font-size:12.5px;color:var(--mute);line-height:1.45}
+.tcard i{font-style:normal;margin-top:auto;font-size:12px;font-weight:700}
+.tcard:hover{background:var(--ink);color:#fff;border-color:var(--ink);transform:translateY(-3px)}
+.tcard:hover small{color:#bdbdbd}.tcard:hover b{color:#9a9a9a}
+@media(max-width:1000px){.tgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* in-deck viewer */
+.viewer{position:fixed;inset:0;z-index:70;background:rgba(10,10,10,.55);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);display:none;padding:clamp(10px,3vw,36px)}
+.viewer.on{display:flex;animation:fadeup .35s var(--ease)}
+.viewer .vbox{flex:1;display:flex;flex-direction:column;background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 40px 90px -30px rgba(0,0,0,.6)}
+.viewer .vbar{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line)}
+.viewer .vbar b{font-size:14px;font-weight:800;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.viewer .vbar a,.viewer .vbar button{font-size:13px;font-weight:700;padding:8px 13px;border-radius:99px;border:1px solid var(--line)}
+.viewer .vbar button{background:var(--ink);color:#fff;border-color:var(--ink)}
+.viewer iframe{flex:1;width:100%;border:0;background:#fff}
+.tinybtn{margin-top:8px;font-size:11.5px;font-weight:700;padding:5px 11px;border-radius:99px;border:1px solid var(--line);color:var(--mute);background:#fff;transition:border-color .2s,color .2s,background .2s}
+.tinybtn:hover{border-color:var(--ink);color:#fff;background:var(--ink)}
+.vpop{position:fixed;inset:0;z-index:72;background:rgba(10,10,10,.72);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);display:none;align-items:center;justify-content:center;padding:clamp(12px,4vw,56px)}
+.vpop.on{display:flex;animation:fadeup .3s var(--ease)}
+.vpop .vpbox{width:min(1100px,100%);background:#0a0a0a;border-radius:18px;overflow:hidden;box-shadow:0 40px 90px -30px rgba(0,0,0,.7)}
+.vpop .vpbar{display:flex;align-items:center;gap:12px;padding:12px 16px;color:#fff}
+.vpop .vpbar b{flex:1;font-size:14px;font-weight:800}
+.vpop .vpbar button{font-size:13px;font-weight:700;padding:8px 13px;border-radius:99px;background:#fff;color:#0a0a0a}
+.vpop video{display:block;width:100%;max-height:78vh;background:#000}
+/* /WIRING:CSS */
+#nl-badge-frame,#nl-hud-frame,[id^="nl-badge"],[id^="nl-hud"]{display:none!important}
+
+.media video[controls]{object-fit:cover;background:#000}.media:has(video[controls])::after{display:none}
+/* Hyderabad plant deck */
+h1,h2,h3{text-wrap:balance}.sub,.role p,.nx5 p{text-wrap:pretty}
+.fine{margin-top:14px;font-size:12.5px;font-weight:500;color:var(--mute)}
+figure img,.shot img{display:block;width:100%;height:100%;object-fit:cover}
+.cover{display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);gap:clamp(28px,4.4vw,68px);align-items:center}
+.cover figure>img,.sit figure>img{height:min(66dvh,640px);border-radius:20px}
+.cover figcaption,.sit figcaption{margin-top:10px;font-size:12.5px;font-weight:500;color:var(--mute)}
+.cover h1.hero{font-size:clamp(42px,5.2vw,84px)}
+.doors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:30px;max-width:620px}
+.doors a{position:relative;padding:16px 40px 16px 18px;border-radius:16px;background:var(--ink);color:#fff;transition:transform .3s var(--ease)}
+.doors a:hover{transform:translateY(-3px)}.doors a:focus-visible,.role:focus-visible{outline:3px solid #9a9a9a;outline-offset:3px}
+.doors b{display:block;font-size:17px}.doors span{display:block;margin-top:3px;font-size:13px;color:#bdbdbd;line-height:1.35}
+.doors i{position:absolute;right:16px;top:14px;font-style:normal;font-weight:700}
+.slide.dark .doors a{background:#fff;color:var(--ink)}.slide.dark .doors span{color:var(--mute)}
+.own{display:flex;flex-wrap:wrap;gap:12px 34px;margin-top:34px;padding-top:20px;border-top:1px solid var(--line)}
+.own dt{font-size:12.5px;color:var(--mute);font-weight:500}.own dd{font-size:17px;font-weight:800;margin-top:2px}
+.cols3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,44px);margin-top:clamp(24px,5dvh,48px)}
+.cols3>div{border-top:2px solid var(--ink);padding-top:16px}.cols3 h3{font-weight:800}
+.cols3 ul,.sit ul{list-style:none;margin-top:12px}
+.cols3 li{padding:13px 0;border-bottom:1px solid var(--line);font-size:clamp(15px,1.25vw,18px);line-height:1.42;font-weight:500}
+.roles,.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,28px);margin-top:clamp(18px,3.6dvh,34px)}
+.shot{height:min(33dvh,320px);border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--soft)}
+.shot.ph{padding:16px 0 0}.shot.ph img{width:auto;height:auto;max-width:none;margin:auto;border-radius:14px 14px 0 0;border:1px solid var(--line);border-bottom:0}
+.roles .shot.ph img{width:58%}.three .shot.ph img{width:min(72%,290px)}
+.role h3{margin-top:18px;font-weight:800;font-size:clamp(19px,1.6vw,24px)}
+.role q{display:block;margin-top:8px;font-size:15.5px;font-weight:700;quotes:"\201C" "\201D"}.role p{margin-top:6px;color:var(--mute);font-size:14.5px;line-height:1.48}
+.role .go{display:inline-block;margin-top:10px;font-size:13.5px;font-weight:700;border-bottom:1.5px solid var(--ink)}
+.three .shot{height:min(42dvh,400px)}
+.three figcaption{display:grid;grid-template-columns:30px 1fr;margin-top:14px;font-size:14.5px;line-height:1.48;color:var(--mute)}
+.three figcaption span{font-size:19px;font-weight:800;color:var(--ink);line-height:1.2}.three figcaption b{display:block;color:var(--ink);font-size:16px;margin-bottom:2px}
+.sit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);gap:clamp(28px,4.6vw,72px);align-items:center}
+.sit h1{font-weight:800;font-size:clamp(40px,5vw,80px)}.sit .sub{font-size:clamp(17px,1.45vw,21px)}
+.sit ul{margin-top:26px;border-top:1px solid #2c2c2c}.sit li{padding:13px 0;border-bottom:1px solid #2c2c2c;font-size:clamp(14.5px,1.15vw,16.5px);line-height:1.48;color:#dcdcdc}
+.slide.dark figcaption{color:#9a9a9a}
+.fcbox{margin-top:clamp(16px,3dvh,28px)}.fcl .k0{background:var(--ink)}
+.chat{border:1px solid var(--line);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:10px;background:var(--soft)}
+.chat p{max-width:86%;padding:12px 16px;border-radius:16px;font-size:15px;line-height:1.48}
+.chat .me{align-self:flex-end;background:var(--ink);color:#fff;font-weight:600}.chat .bot{background:#fff;border:1px solid var(--line)}
+.nx5{list-style:none;margin-top:clamp(16px,3.4dvh,32px);border-top:2px solid var(--ink)}
+.nx5 li{display:grid;grid-template-columns:56px minmax(0,.8fr) minmax(0,1.5fr);gap:0 18px;align-items:baseline;padding:clamp(11px,1.9dvh,18px) 0;border-bottom:1px solid var(--line)}
+.nx5 span{font-weight:800;color:var(--faint);font-size:18px}.nx5 b{font-size:clamp(17px,1.5vw,22px);letter-spacing:-.02em;line-height:1.2}.nx5 p{color:var(--mute);font-size:clamp(14.5px,1.15vw,16.5px);line-height:1.48}
+@media(max-width:960px){.cover,.sit{grid-template-columns:minmax(0,1fr)}.cover figure>img,.sit figure>img{height:auto;aspect-ratio:4/3}.cols3,.roles,.three{grid-template-columns:minmax(0,1fr)}.nx5 li{grid-template-columns:40px 1fr}.nx5 p{grid-column:2;margin-top:4px}.shot,.three .shot{height:260px}}
+@media(max-width:480px){.doors{grid-template-columns:minmax(0,1fr)}}
+@media(max-height:760px) and (min-width:961px){.fc{max-height:52vh}}
+
+/* the two demo links, on every slide */
+.views{margin-left:auto;display:flex;gap:8px}
+.views a{height:38px;display:flex;align-items:center;white-space:pre;padding:0 15px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font-size:13px;font-weight:700;transition:border-color .2s,transform .2s}
+.views a:hover{border-color:var(--ink)}.views a:active{transform:scale(.97)}.views i{font-style:normal}
+@media(max-width:700px){.bottom{gap:10px}.count{min-width:0}.ctrl,.views{gap:6px}.views a{padding:0 11px;font-size:12px}.views span,.views i,#fs{display:none}}
+</style>
+</head>
+<body>
+<div id="nl-badge-frame" hidden></div>
+<div class="bar" id="bar"></div>
+<main class="deck">
+
+<section class="slide" data-id="cover">
+  <div class="inner">
+<div class="cover"><div><h1 class="r hero">Hyderabad <b>plant demos</b></h1><p class="sub r">One eyewear plant, two live views. Open them first.</p><div class="doors r"><a href="https://manvendrakumar-hub.github.io/plant-dashboard/" target="_blank" rel="noopener"><b>Business view</b><span>For leaders and the plant head</span><i aria-hidden="true">↗</i></a><a href="https://manvendrakumar-hub.github.io/plant-dashboard/team/" target="_blank" rel="noopener"><b>Department view</b><span>For managers and the floor team</span><i aria-hidden="true">↗</i></a></div><dl class="own r"><div><dt>Design head</dt><dd>Kiran</dd></div><div><dt>Designer</dt><dd>Manvendra</dd></div><div><dt>Product manager</dt><dd>Ankit Mantri</dd></div></dl></div>
+    <figure class="r"><img src="media/cover.webp" alt="3D model of the Lenskart Hyderabad plant from above, with three departments marked on the roof"></figure></div>
+  </div>
+</section>
+
+<section class="slide" data-id="given">
+  <div class="inner">
+<div class="kicker lbl r">Where we started</div><h2 class="r">What we were given, <b>and what it has to become.</b></h2><div class="cols3 r"><div><h3>What we were given</h3><ul><li>Addverb&#x27;s design document: 96 pages, with drawings of the ground floor and the mezzanine.</li><li>A sheet of open questions, with Addverb&#x27;s comments.</li></ul></div><div><h3>What we understood</h3><ul><li>21 departments across two floors.</li><li>NexS decides what goes where. Addverb&#x27;s software moves it.</li><li>Four kinds of order, each with its own route through the plant.</li></ul></div><div><h3>The goals</h3><ul><li>See how the plant is running in one look.</li><li>Give each person only what their job needs.</li><li>Get a problem on the floor to the person who can fix it.</li></ul></div></div>
+  </div>
+</section>
+
+<section class="slide" data-id="why">
+  <div class="inner">
+<div class="split"><div><div class="kicker lbl r">Why we are doing this</div><h2 class="r">The plant has many systems. <b>It has no visual layout.</b></h2><p class="sub r">Orders sit in NexS, machines in Addverb&#x27;s software, stock in Argus, purchases in the ERP. To learn why one order is late, someone has to piece it together.</p></div><ol class="steps probs r" data-seq><li><span>01</span>A special lens order passes through seven departments. A delay in one shows up later, in another.</li><li><span>02</span>The design document covers how work should flow. For several robot and tray steps, what to do when it goes wrong is still to be discussed (pages 75 to 79).</li><li><span>03</span>Leaders, managers and the floor team need different answers from the same numbers.</li></ol></div>
+  </div>
+</section>
+
+<section class="slide" data-id="views">
+  <div class="inner">
+<div class="kicker lbl r">What we built</div><h2 class="r">One plant. <b>Two views, three roles.</b></h2><div class="roles r"><a class="role" href="https://manvendrakumar-hub.github.io/plant-dashboard/" target="_blank" rel="noopener"><div class="shot"><img src="media/r1.webp" alt="Business view: the plant from above with three alerts" style="object-position:0 0"></div><h3>Leadership and plant head</h3><q>How is my plant running today?</q><p>The whole plant in 3D, with the departments that need attention marked in place. View only.</p><span class="go">Business view ↗</span></a><a class="role" href="https://manvendrakumar-hub.github.io/plant-dashboard/team/" target="_blank" rel="noopener"><div class="shot"><img src="media/r2.webp" alt="Department view: the Robot consolidation page for a manager" style="object-position:0 0"></div><h3>Department manager</h3><q>What is stuck, and who can fix it?</q><p>One department&#x27;s stock, orders, purchases, reports and team, plus requests to and from other departments.</p><span class="go">Department view ↗</span></a><a class="role" href="https://manvendrakumar-hub.github.io/plant-dashboard/team/" target="_blank" rel="noopener"><div class="shot ph"><img src="media/r3.webp" alt="Department view on a phone: one task with two scan steps" style="object-position:50% 0"></div><h3>Floor team</h3><q>What do I do next?</q><p>One task at a time with its scan steps, and one button for when something is wrong.</p><span class="go">Department view ↗</span></a></div>
+  </div>
+</section>
+
+<section class="slide dark" data-id="lens">
+  <div class="inner">
+<div class="sit"><div><div class="kicker lbl r">Situation one</div><h1 class="r">One lens is missing.</h1><p class="sub r">A tray reaches lens cutting. The frame is there and the left lens is there. The right lens is not.</p><ul class="r"><li>Robot arms match each frame with its two lenses. Up to eight orders share one tray.</li><li>The design document asks what happens if a robot drops an item, and how the next station would know. It has no answer yet (page 76).</li></ul></div>
+    <figure class="r"><img src="media/s1-place.webp" alt="Robot consolidation in the 3D model, marked in red"><figcaption>Robot consolidation, where frame and lenses are matched</figcaption></figure></div>
+  </div>
+</section>
+
+<section class="slide" data-id="lens-views">
+  <div class="inner">
+<div class="kicker lbl r">Situation one, with the views</div><h2 class="r">The lens gets asked for, <b>and the cause is in plain sight.</b></h2><div class="three r"><figure><div class="shot ph"><img src="media/s1a.webp" alt="Phone screen asking what is wrong, with Item is missing as a choice" style="object-position:50% 0"></div><figcaption><span>1</span><div><b>Floor team reports it</b>Station 4 in lens cutting taps “Item is missing”. Their manager is told at once.</div></figcaption></figure><figure><div class="shot"><img src="media/s1b.webp" alt="Manager page with a stopped arm and an urgent request for a missing lens" style="object-position:0 0"></div><figcaption><span>2</span><div><b>The right manager gets the request</b>Robot consolidation is asked for the right lens, with the order number. The same page shows that arm 7 has stopped.</div></figcaption></figure><figure><div class="shot"><img src="media/s1c.webp" alt="Business view card for Robot consolidation: station 7 arm stopped" style="object-position:100% 0"></div><figcaption><span>3</span><div><b>The plant head sees where</b>The department is red in its real place in the plant. It clears when the manager marks it fixed.</div></figcaption></figure></div><p class="fine r">Screens from the live demos. Sample data.</p>
+  </div>
+</section>
+
+<section class="slide dark" data-id="stock">
+  <div class="inner">
+<div class="sit"><div><div class="kicker lbl r">Situation two</div><h1 class="r">Stock is about to run out.</h1><p class="sub r">Store orders need lens solution, and two lanes on the rack are running low.</p><ul class="r"><li>Refills come up from tote storage on the floor below. NexS starts them (page 52).</li><li>If a refill runs late, the store orders that need it wait at the bulk picking wall.</li></ul></div>
+    <figure class="r"><img src="media/s2-place.webp" alt="Lens solution racks in the 3D model"><figcaption>Lens solution racks on the mezzanine</figcaption></figure></div>
+  </div>
+</section>
+
+<section class="slide" data-id="stock-views">
+  <div class="inner">
+<div class="kicker lbl r">Situation two, with the views</div><h2 class="r">The shortage shows up <b>before the rack is empty.</b></h2><div class="three r"><figure><div class="shot"><img src="media/s2a.webp" alt="Stock table with two items marked refill due" style="object-position:0 0"></div><figcaption><span>1</span><div><b>The rack&#x27;s manager sees it early</b>Lens solution 120 ml: 16 in hand, and a refill is due below 21.</div></figcaption></figure><figure><div class="shot"><img src="media/s2b.webp" alt="Requests page in Tote storage with an urgent request for more stock" style="object-position:0 0"></div><figcaption><span>2</span><div><b>Tote storage gets the request</b>Two totes, marked urgent. One tap to accept, and the rack&#x27;s team can see the answer.</div></figcaption></figure><figure><div class="shot"><img src="media/s2c.webp" alt="Business view card for Lens solution racks: two lanes need a refill" style="object-position:100% 0"></div><figcaption><span>3</span><div><b>The plant head sees a warning</b>The rack is amber, not red: it needs a look, and nothing has stopped.</div></figcaption></figure></div><p class="fine r">Screens from the live demos. Sample data.</p>
+  </div>
+</section>
+
+<section class="slide" data-id="how">
+  <div class="inner">
+<div class="kicker lbl r">How we are building it</div><h2 class="r">The systems stay as they are. <b>One hub reads them.</b></h2><div class="r fcbox"><div class="fcw"><svg class="fc" viewBox="0 0 1240 460" role="img" aria-label="how wiring flowchart"><defs><marker id="how-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arh"/></marker><marker id="how-arn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arhn"/></marker></defs><path id="how-e0" class="e next" d="M280.0,56.0 C340.0,56.0 420.0,224.0 480.0,224.0" marker-end="url(#how-arn)"/><path id="how-e1" class="e next" d="M280.0,168.0 C340.0,168.0 420.0,224.0 480.0,224.0" marker-end="url(#how-arn)"/><path id="how-e2" class="e next" d="M280.0,280.0 C340.0,280.0 420.0,224.0 480.0,224.0" marker-end="url(#how-arn)"/><path id="how-e3" class="e next" d="M280.0,392.0 C340.0,392.0 420.0,224.0 480.0,224.0" marker-end="url(#how-arn)"/><path id="how-e4" class="e next" d="M750.0,224.0 C810.0,224.0 890.0,64.0 950.0,64.0" marker-end="url(#how-arn)"/><path id="how-e5" class="e next" d="M750.0,224.0 C810.0,224.0 890.0,224.0 950.0,224.0" marker-end="url(#how-arn)"/><path id="how-e6" class="e next" d="M750.0,224.0 C810.0,224.0 890.0,384.0 950.0,384.0" marker-end="url(#how-arn)"/><path id="how-e7" class="e" d="M1090.0,174.0 C1090.0,126.0 1090.0,162.0 1090.0,114.0" marker-end="url(#how-ar)"/><circle r="3.6" class="pk"><animateMotion dur="2.2s" begin="0.00s" repeatCount="indefinite"><mpath href="#how-e7"/></animateMotion></circle><g class="n  hot" data-tip="Lenskart&#x27;s warehouse software. It decides what goes where." tabindex="0"><rect x="10" y="14" width="270" height="84" rx="12"/><text class="t" x="24" y="53.5">NexS</text><text class="s" x="24" y="72.5">orders, and where stock should go</text></g><g class="n  hot" data-tip="It runs the machines and carries out what NexS decides." tabindex="0"><rect x="10" y="126" width="270" height="84" rx="12"/><text class="t" x="24" y="165.5">Addverb&#x27;s software (WES)</text><text class="s" x="24" y="184.5">machines, stations, picking speed</text></g><g class="n  hot" data-tip="We still need to confirm what Argus holds for Hyderabad." tabindex="0"><rect x="10" y="238" width="270" height="84" rx="12"/><text class="t" x="24" y="277.5">Argus</text><text class="s" x="24" y="296.5">inventory</text></g><g class="n  hot" data-tip="We still need to confirm which ERP is used and who owns it." tabindex="0"><rect x="10" y="350" width="270" height="84" rx="12"/><text class="t" x="24" y="389.5">ERP</text><text class="s" x="24" y="408.5">purchase orders, goods received</text></g><g class="n next hot" data-tip="One small server between the systems and the screens." tabindex="0"><rect x="480" y="134" width="270" height="180" rx="12"/><text class="t" x="494" y="206.5">The hub</text><text class="s" x="494" y="225.5">reads each system, never edits it</text><text class="s" x="494" y="240.5">turns everything into one set of numbers</text><text class="s" x="494" y="255.5">checks who is asking</text><text class="tagn" x="740" y="148" text-anchor="end">NEXT</text></g><g class="n dark hot" data-tip="Live as a demo, on sample numbers." tabindex="0"><rect x="950" y="14" width="280" height="100" rx="12"/><text class="t" x="964" y="61.5">Business view</text><text class="s" x="964" y="80.5">leadership and plant head</text></g><g class="n dark hot" data-tip="Live as a demo, on sample numbers. A problem reported here shows up on the Business view, for now only within the same browser." tabindex="0"><rect x="950" y="174" width="280" height="100" rx="12"/><text class="t" x="964" y="221.5">Department view</text><text class="s" x="964" y="240.5">managers and floor team</text></g><g class="n next hot" data-tip="An idea for later. See the slide after next." tabindex="0"><rect x="950" y="334" width="280" height="100" rx="12"/><text class="t" x="964" y="381.5">Ask the plant</text><text class="s" x="964" y="400.5">plain questions through Claude</text><text class="tagn" x="1220" y="348" text-anchor="end">NEXT</text></g><g class="lb"><rect x="1027.0" y="125.0" width="126.0" height="20" rx="10"/><text x="1090.0" y="139.0" text-anchor="middle">problems show up</text></g></svg></div><div class="fcl"><span><i class="k1"></i>In use at Lenskart</span><span><i class="k0"></i>Built as a demo</span><span><i class="k2"></i>Next, not built</span></div></div>
+  </div>
+</section>
+
+<section class="slide" data-id="reasons">
+  <div class="inner">
+<div class="kicker lbl r">Why this way</div><h2 class="r">Built to be corrected, <b>not rebuilt.</b></h2><div class="points four r"><div><b>One set of numbers</b>Both views read from the same place, so a manager and a leader never see two different figures.</div><div><b>We read, we do not replace</b>NexS, Argus, the ERP and Addverb&#x27;s software keep doing their jobs. The hub cannot change stock or orders.</div><div><b>Easy to correct</b>Each system plugs in at one point. When the real data looks different, we change that part and keep the screens.</div><div><b>The real layout</b>Departments are placed and sized from the floor plan, so a red mark tells people where to walk.</div></div><div class="kpis big r"><div><div class="n">21</div><div class="l">departments modelled</div></div><div><div class="n">2</div><div class="l">live demos</div></div><div><div class="n">4</div><div class="l">systems to connect</div></div></div>
+  </div>
+</section>
+
+<section class="slide" data-id="ask">
+  <div class="inner">
+<div class="split"><div><div class="kicker lbl r">Idea, not built yet</div><h2 class="r">Don’t want to open a dashboard? <b>Ask the plant.</b></h2><p class="sub r">A plant head connects their own Claude to the hub and asks in plain words.</p><ol class="steps r"><li><span>01</span>The answers use the same numbers as the two views.</li><li><span>02</span>People can only ask about what they are allowed to see.</li><li><span>03</span>It can read. It cannot change anything.</li></ol></div><div class="r"><div class="chat"><p class="me">How is the plant running today?</p><p class="bot">21,504 parcels shipped, 63% of the plan. 97.2% are on time. Three departments need attention.</p><p class="me">What is the worst one?</p><p class="bot">Robot consolidation. The arm at station 7 has stopped and the team is matching orders by hand.</p></div><p class="fine">Example conversation, using the demo&#x27;s sample numbers.</p></div></div>
+  </div>
+</section>
+
+<section class="slide" data-id="next">
+  <div class="inner">
+<div class="kicker lbl r">Next steps</div><h2 class="r">From sample numbers <b>to the real plant.</b></h2><ol class="nx5 r"><li><span>01</span><b>Get access to the systems</b><p>NexS control panel, Argus and the rest, view only. We check the real dataset and correct both views to match.</p></li><li><span>02</span><b>Visit the Hyderabad plant</b><p>Look closely at the machinery, and list the systems already in use so that we do not build them twice.</p></li><li><span>03</span><b>Get the original floor plan</b><p>The CAD file, to replace what we measured from the PDF drawings.</p></li><li><span>04</span><b>Connect with the backend teams</b><p>Agree how each system will share its data. Start with one real number, then one department.</p></li><li><span>05</span><b>Move to Lenskart hosting</b><p>Each person signs in as themselves. This comes before any real data goes in.</p></li></ol>
+  </div>
+</section>
+
+<section class="slide dark" data-id="end">
+  <div class="inner">
+<h1 class="r">Questions &amp; <b>discussion.</b></h1><p class="sub r">Both demos are open. No password needed.</p><div class="doors r"><a href="https://manvendrakumar-hub.github.io/plant-dashboard/" target="_blank" rel="noopener"><b>Business view</b><span>For leaders and the plant head</span><i aria-hidden="true">↗</i></a><a href="https://manvendrakumar-hub.github.io/plant-dashboard/team/" target="_blank" rel="noopener"><b>Department view</b><span>For managers and the floor team</span><i aria-hidden="true">↗</i></a></div>
+  </div>
+</section>
+
+</main>
+<div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-label="Viewer"><div class="vbox"><div class="vbar"><b></b><a href="#" target="_blank" rel="noopener">Open in new tab ↗</a><button type="button">Close ✕</button></div><iframe title="Page" loading="lazy"></iframe></div></div>
+<div class="vpop" id="vpop" role="dialog" aria-modal="true" aria-label="Video"><div class="vpbox"><div class="vpbar"><b></b><button type="button">Close ✕</button></div><video controls playsinline preload="none"></video></div></div>
+<div class="bottom">
+  <span class="count" id="count">01 / 01</span>
+  <div class="ctrl">
+    <button class="btn" id="prev" aria-label="Previous slide"><svg viewBox="0 0 16 16" fill="none" stroke="#0a0a0a" stroke-width="1.8"><path d="M10 3 5 8l5 5"/></svg></button>
+    <button class="btn" id="next" aria-label="Next slide"><svg viewBox="0 0 16 16" fill="none" stroke="#0a0a0a" stroke-width="1.8"><path d="m6 3 5 5-5 5"/></svg></button>
+    <button class="btn" id="fs" aria-label="Full screen"><svg viewBox="0 0 16 16" fill="none" stroke="#0a0a0a" stroke-width="1.8"><path d="M2 6V2h4M14 6V2h-4M2 10v4h4M14 10v4h-4"/></svg></button>
+  </div>
+  <nav class="views" aria-label="Open the live demos"><a href="https://manvendrakumar-hub.github.io/plant-dashboard/" target="_blank" rel="noopener">Business<span> view</span> <i aria-hidden="true">↗</i></a><a href="https://manvendrakumar-hub.github.io/plant-dashboard/team/" target="_blank" rel="noopener">Department<span> view</span> <i aria-hidden="true">↗</i></a></nav>
+</div>
+<div class="hint" id="hint">← → to navigate · F for full screen</div>
+<script>
+(() => {
+  const slides = [...document.querySelectorAll('.slide')];
+  const N = slides.length, bar = document.getElementById('bar'), count = document.getElementById('count');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const idx = id => slides.findIndex(s => s.dataset.id === id);
+  let cur = 0, timers = [];
+  const pad = n => String(n).padStart(2, '0');
+
+  function seq(c){
+    const items = [...c.children];
+    let i = 0; const tick = () => { items.forEach((x, k) => x.classList.toggle('on', k === i)); i = (i + 1) % items.length; };
+    tick(); if (!reduce) timers.push(setInterval(tick, 1300));
+  }
+  const visible = el => !el.closest('.pane:not(.on)');
+
+  function activate(scope){
+    timers.forEach(clearInterval); timers = [];
+    document.querySelectorAll('video').forEach(v => { if (!scope.contains(v) || !visible(v)) v.pause(); });
+    if (!reduce) scope.querySelectorAll('video[data-auto]').forEach(v => { if (visible(v)) { const p = v.play(); if (p) p.catch(() => {}); } });
+    scope.querySelectorAll('[data-seq]').forEach(c => { if (visible(c)) seq(c); });
+    const pile = scope.querySelector('#pile');
+    if (pile && visible(pile) && !reduce) timers.push(setInterval(() => shuffle(pile), 1500));
+  }
+
+  function setTab(slide, name){
+    const t = slide.querySelector('[data-tabs]'); if (!t || !name) return;
+    t.querySelectorAll('.tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === name));
+    t.querySelectorAll('.pane').forEach(p => p.classList.toggle('on', p.dataset.pane === name));
+  }
+
+  function go(i, push = true){
+    i = Math.max(0, Math.min(N - 1, i));
+    slides[cur].classList.remove('active'); cur = i; slides[cur].classList.add('active');
+    slides[cur].scrollTop = 0;
+    bar.style.width = ((cur + 1) / N * 100) + '%';
+    count.textContent = pad(cur + 1) + ' / ' + pad(N);
+    document.body.classList.toggle('dk', slides[cur].classList.contains('dark'));
+    if (push) history.replaceState(null, '', '#' + (cur + 1));
+    activate(slides[cur]);
+    if (cur > 0) document.getElementById('hint').style.opacity = 0;
+  }
+
+  // character pile: cards sit at random angles; the top one flies off and goes to the bottom
+  const pileEl = document.getElementById('pile');
+  if (pileEl) {
+    const list = JSON.parse(pileEl.dataset.imgs || '[]'); if (list.length) pileEl.innerHTML = list.map(s => `<img src="${s}" alt="" loading="lazy">`).join('');
+    [...pileEl.children].forEach((img, k) => { img.style.transform = `translate(${(Math.random()*24-12)|0}px,${(Math.random()*20-10)|0}px) rotate(${(Math.random()*14-7).toFixed(1)}deg)`; img.style.zIndex = 100 - k; });
+  }
+  function shuffle(p){
+    const cards = [...p.children].sort((a, b) => b.style.zIndex - a.style.zIndex), top = cards[0];
+    top.classList.add('out');
+    setTimeout(() => { cards.forEach(c => c.style.zIndex = +c.style.zIndex + 1); top.style.zIndex = 100 - cards.length + 1; top.classList.remove('out');
+      top.style.transform = `translate(${(Math.random()*24-12)|0}px,${(Math.random()*20-10)|0}px) rotate(${(Math.random()*14-7).toFixed(1)}deg)`; }, 900);
+  }
+
+  document.querySelectorAll('[data-tabs] .tabs button').forEach(b => b.addEventListener('click', () => {
+    const slide = b.closest('.slide'); setTab(slide, b.dataset.tab); activate(slide);
+  }));
+  document.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => go(idx(b.dataset.go))));
+
+  document.getElementById('prev').onclick = () => go(cur - 1);
+  document.getElementById('next').onclick = () => go(cur + 1);
+  const fs = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.();
+  document.getElementById('fs').onclick = fs;
+  addEventListener('keydown', e => {
+    if (e.target.tagName === 'VIDEO') return;
+    if (e.key === 'Enter' && e.target.closest('a')) return;
+    if (['ArrowRight', 'PageDown', ' ', 'Enter'].includes(e.key)) { e.preventDefault(); go(cur + 1); }
+    else if (['ArrowLeft', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); go(cur - 1); }
+    else if (e.key === 'Home') go(0); else if (e.key === 'End') go(N - 1);
+    else if (e.key.toLowerCase() === 'f') fs();
+  });
+  let x0 = null, y0 = null;
+  addEventListener('touchstart', e => { if (e.target.closest('video')) { x0 = null; return; } x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+  addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+    if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) go(cur + (dx < 0 ? 1 : -1)); x0 = null; });
+  addEventListener('hashchange', () => { const h = parseInt(location.hash.slice(1)); if (h && h - 1 !== cur) go(h - 1, false); });
+
+  const h0 = location.hash.slice(1), [sNum, sTab] = h0.split('/'), start = parseInt(sNum);
+  slides[0].classList.add('active');
+  if (start && sTab) setTab(slides[start - 1], sTab);
+  go(start ? start - 1 : 0, false);
+})();
+
+
+
+
+
+
+
+
+
+
+
+
+/* WIRING:JS */
+(() => {
+  const ICON_OFF = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2.5 6h2.5l3.5-3v10L5 10H2.5z"/><path d="m11 6 3 4m0-4-3 4"/></svg>';
+  const ICON_ON = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2.5 6h2.5l3.5-3v10L5 10H2.5z"/><path d="M11 5.5a3.5 3.5 0 0 1 0 5M12.8 3.6a6 6 0 0 1 0 8.8"/></svg>';
+  const btns = [];
+  const paint = (b, on) => { b.classList.toggle('on', on); b.innerHTML = (on ? ICON_ON : ICON_OFF) + (on ? 'Sound on' : 'Unmute'); b.setAttribute('aria-pressed', on); };
+  const ICON_RST = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8a5 5 0 1 0 1.6-3.7"/><path d="M3 2.5v3h3"/></svg>';
+  document.querySelectorAll('.media video, .browser video, .vcard video').forEach(v => {
+    if (v.hasAttribute('controls')) return;
+    const box = v.closest('.media,.browser,.vcard') || v.parentElement;
+    box.classList.add('has-snd');
+    const ctl = document.createElement('div'); ctl.className = 'vctl'; box.appendChild(ctl);
+    const r = document.createElement('button'); r.className = 'rst'; r.type = 'button'; r.title = 'Back to the start'; r.setAttribute('aria-label', 'Restart video'); r.innerHTML = ICON_RST;
+    r.addEventListener('click', e => { e.stopPropagation(); v.currentTime = 0; const p = v.play(); if (p) p.catch(() => {}); });
+    ctl.appendChild(r);
+    const f = document.createElement('button'); f.className = 'rst fsb'; f.type = 'button'; f.title = 'Full screen with sound'; f.setAttribute('aria-label', 'Full screen');
+    f.innerHTML = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10"/></svg>';
+    f.addEventListener('click', e => {
+      e.stopPropagation();
+      document.querySelectorAll('.deck video').forEach(o => { if (o !== v) o.muted = true; });
+      const had = v.controls; v.controls = true; v.muted = false; v.volume = 1;
+      const p = v.play(); if (p) p.catch(() => {});
+      const req = v.requestFullscreen || v.webkitRequestFullscreen || v.webkitEnterFullscreen;
+      if (req) req.call(v);
+      const done = () => { if (!document.fullscreenElement && !document.webkitFullscreenElement) { v.controls = had; document.removeEventListener('fullscreenchange', done); document.removeEventListener('webkitfullscreenchange', done); } };
+      document.addEventListener('fullscreenchange', done); document.addEventListener('webkitfullscreenchange', done);
+      v.addEventListener('webkitendfullscreen', () => { v.controls = had; }, { once: true });
+    });
+    ctl.appendChild(f);
+  });
+  document.querySelectorAll('video[data-snd]').forEach(v => {
+    if (v.hasAttribute('controls')) return;
+    const box = v.closest('.media,.browser,.vcard') || v.parentElement;
+    const ctl = box.querySelector('.vctl');
+    const b = document.createElement('button'); b.className = 'snd'; b.type = 'button'; b.setAttribute('aria-label', 'Toggle sound');
+    paint(b, false); ctl.appendChild(b); btns.push([b, v]);
+    b.addEventListener('click', e => {
+      e.stopPropagation();
+      const turnOn = v.muted || v.paused;
+      btns.forEach(([ob, ov]) => { if (ov !== v) { ov.muted = true; paint(ob, false); } });
+      if (turnOn) { v.muted = false; v.volume = 1; const p = v.play(); if (p) p.catch(() => {}); paint(b, true); }
+      else { v.muted = true; paint(b, false); }
+    });
+    v.addEventListener('volumechange', () => paint(b, !v.muted && !v.paused));
+    v.addEventListener('pause', () => paint(b, false));
+  });
+  // leaving a slide or tab silences everything
+  const reset = () => btns.forEach(([b, v]) => { if (!v.closest('.slide.active') || v.closest('.pane:not(.on)')) { v.muted = true; paint(b, false); } });
+  new MutationObserver(reset).observe(document.querySelector('.deck'), { attributes: true, subtree: true, attributeFilter: ['class'] });
+})();
+(() => {
+  // one-line explanations on hover / focus
+  const tip = document.createElement('div'); tip.className = 'tipbox'; document.body.appendChild(tip);
+  let cur = null;
+  const label = el => el.dataset.title || (el.querySelector && el.querySelector('.t') ? el.querySelector('.t').textContent.replace(' ↗', '') : '');
+  const show = (el, x, y) => {
+    const l = label(el); tip.innerHTML = (l ? '<b>' + l + '</b>' : '') + el.dataset.tip; tip.classList.add('on');
+    const r = tip.getBoundingClientRect(); let tx = x + 16, ty = y + 18;
+    if (tx + r.width > innerWidth - 12) tx = x - r.width - 16;
+    if (ty + r.height > innerHeight - 12) ty = y - r.height - 14;
+    tip.style.left = Math.max(8, tx) + 'px'; tip.style.top = Math.max(8, ty) + 'px';
+  };
+  document.addEventListener('mousemove', e => {
+    const el = e.target.closest && e.target.closest('[data-tip]');
+    if (!el) { if (cur) { tip.classList.remove('on'); cur = null; } return; }
+    cur = el; show(el, e.clientX, e.clientY);
+  });
+  document.addEventListener('focusin', e => { const el = e.target.closest && e.target.closest('[data-tip]'); if (el) { const r = el.getBoundingClientRect(); show(el, r.left + r.width / 2, r.bottom); } });
+  document.addEventListener('focusout', () => tip.classList.remove('on'));
+
+  // in-deck viewer for the template catalogue and effects library
+  const v = document.getElementById('viewer'), fr = v.querySelector('iframe'), vt = v.querySelector('.vbar b'), vo = v.querySelector('.vbar a');
+  const open = (url, title) => { fr.src = url; vt.textContent = title || ''; vo.href = url; v.classList.add('on'); tip.classList.remove('on'); };
+  const close = () => { v.classList.remove('on'); fr.src = 'about:blank'; };
+  document.addEventListener('click', e => { const el = e.target.closest && e.target.closest('[data-open]'); if (!el) return; e.preventDefault(); open(el.dataset.open, el.dataset.title); });
+  document.addEventListener('keydown', e => { const el = e.target.closest && e.target.closest('[data-open]'); if (el && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); e.stopImmediatePropagation(); open(el.dataset.open, el.dataset.title); } }, true);
+  v.querySelector('.vbar button').addEventListener('click', close);
+  v.addEventListener('click', e => { if (e.target === v) close(); });
+  addEventListener('keydown', e => { if (!v.classList.contains('on')) return; e.stopImmediatePropagation(); if (e.key === 'Escape') close(); }, true);
+})();
+(() => {
+  // pop-up player with sound (e.g. the "AI with no direction" Gold Family cut)
+  const pop = document.getElementById('vpop'), pv = pop.querySelector('video'), pt = pop.querySelector('.vpbar b');
+  const close = () => { pv.pause(); pv.removeAttribute('src'); pv.load(); pop.classList.remove('on'); };
+  document.addEventListener('click', e => {
+    const el = e.target.closest && e.target.closest('[data-vpop]'); if (!el) return;
+    e.preventDefault();
+    document.querySelectorAll('.deck video').forEach(v => { v.muted = true; });
+    pt.textContent = el.dataset.title || ''; pv.src = el.dataset.vpop; pv.muted = false; pv.currentTime = 0;
+    pop.classList.add('on'); const p = pv.play(); if (p) p.catch(() => {});
+  });
+  pop.querySelector('.vpbar button').addEventListener('click', close);
+  pop.addEventListener('click', e => { if (e.target === pop) close(); });
+  addEventListener('keydown', e => { if (!pop.classList.contains('on')) return; e.stopImmediatePropagation(); if (e.key === 'Escape') close(); }, true);
+})();
+/* /WIRING:JS */
+
+document.addEventListener('play', e => { document.querySelectorAll('video').forEach(v => { if (v !== e.target) v.pause(); }); }, true);
+</script>
+</body>
+</html>
